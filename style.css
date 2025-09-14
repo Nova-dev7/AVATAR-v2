@@ -1,0 +1,240 @@
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap");
+*::selection {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.5);
+}
+* {
+  font-family: "Ubuntu", sans-serif;
+  padding: 0;
+  margin: 0;
+}
+a {
+  color: white;
+  text-decoration: none;
+}
+body {
+  background-color: black;
+  background-image: linear-gradient(to right, #0a151dc9, #00000056),
+    url(background.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 20px; height: 20px;
+  border: 1px solid white;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform .3s ease, width .3s ease, height .3s ease;
+  background: transparent;
+  z-index: 9999;
+}
+.cursor.on-button {
+  width: var(--btn-w, 120px);
+  height: var(--btn-h, 49px);
+  border-radius: var(--btn-r, 10px);
+}
+#myMenu {
+  position: fixed;
+  display: none;
+  background: transparent;
+  backdrop-filter: blur(6px);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+  padding: 8px 0;
+  z-index: 9999;
+  min-width: 160px;
+  color: white;
+}
+#myMenu div {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+#myMenu div:hover {
+  background: rgba(0,0,0,0.05);
+}
+.container {
+  background-color: transparent;
+  width: 90%;
+  height: 630px;
+}
+body:hover {
+  background-image: linear-gradient(to right, #0a151dc9, transparent),
+    url(background.jpg);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: solid white 1px;
+  box-shadow: black 1px 1px 25px 5px;
+  border-radius: 5px;
+}
+nav {
+  display: flex;
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  border: solid white 1px;
+  box-shadow: black 1px 1px 25px 5px;
+  border-radius: 5px;
+  width: 86.3%;
+  margin-top: 5px;
+}
+nav {
+  display: none;
+}
+.logo {
+  font-size: 30px;
+  text-transform: uppercase;
+  text-shadow: black 5px 7px 7px;
+}
+.logo::selection {
+  background-color: transparent;
+  color: white;
+}
+ul {
+  width: 60%;
+  list-style: none;
+  display: flex;
+  justify-content: space-evenly;
+}
+ul a {
+  border-bottom: transparent solid 2px;
+  zoom: 100%;
+  transition: 0.5s ease-in-out;
+  text-shadow: black 5px 7px 7px;
+}
+.button a:hover,
+.ul a:hover {
+  border-bottom: white solid 2px;
+}
+.button a:active,
+.ul a:active {
+  zoom: 90%;
+}
+.content {
+  color: white;
+  width: 50%;
+  padding: 50px;
+  margin: 30px;
+}
+.content h2 {
+  display: inline;
+  font-size: 100px;
+  text-transform: uppercase;
+  text-shadow: black 10px 12px 15px;
+}
+.content p {
+  letter-spacing: 1px;
+  width: 350px;
+  padding: 20px 0;
+  text-shadow: black 10px 10px 3px;
+}
+.content button {
+  color: rgb(255, 255, 255);
+  background-color: transparent;
+  font-size: 30px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 10px;
+  zoom: 100%;
+  transition: 0.4s ease-in-out;
+  box-shadow: black 5px 5px 10px 3px;
+}
+.content button:hover {
+  background-color: hsla(0, 0%, 100%, 0.062);
+  cursor: pointer;
+}
+.content button::selection {
+  background-color: transparent;
+  color: white;
+}
+.content button:active {
+  background-color: hsla(0, 0%, 100%, 0.212);
+  zoom: 97%;
+}
+.menu {
+  display: none;
+}
+.menu a {
+  padding: 0px;
+  margin: 0px;
+}
+.menu a::selection {
+  background-color: transparent;
+  color: white;
+}
+.p {
+  display: flex;
+  justify-content: center;
+  bottom: 0;
+  color: rgba(255, 255, 255, 0.5);
+  text-shadow: black 10px 7px 3px;
+}
+@media (max-width: 375px) {
+  .ul {
+    margin-left: 110px;
+    gap: 3px;
+  }
+  .content h2 {
+    font-size: 70px;
+  }
+  .content p {
+    width: 270px;
+  }
+  nav {
+    width: 85%;
+  }
+}
+@media (max-width: 500px) {
+  .ul {
+    margin-left: 87px;
+  }
+  .content h2 {
+    font-size: 80px;
+  }
+  .content p {
+    width: 290px;
+  }
+}
+@media (max-width: 650px) {
+  ul {
+    justify-content: right;
+  }
+  .button {
+    display: none;
+  }
+  .content {
+    padding: 40px;
+    margin: 10px;
+  }
+  .menu {
+    display: flex;
+  }
+  .menu a {
+    text-shadow: black 1px 2px 3px;
+  }
+  .menu a {
+    zoom: 200%;
+  }
+  nav {
+    display: none;
+  }
+  .menu {
+    display: flex; /* زر القائمة يظهر */
+  }
+}
+@media (max-width: 700px) {
+  ul {
+    gap: 10px;
+  }
+}
